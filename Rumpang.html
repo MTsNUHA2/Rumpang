@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teks Rompang – Listening Activity</title>
+
+<style>
+    body {
+        background-color: #0b3c5d; /* warna layer laptop: biru tua */
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+    }
+
+    .container {
+        background-color: #add8e6; /* skin soal: biru muda */
+        width: 800px;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .audio-box {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .text {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    input[type="text"] {
+        width: 120px;
+        padding: 5px;
+        background-color: white; /* teks area putih */
+        border: 1px solid #333;
+        border-radius: 4px;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .buttons {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .hasil {
+        background-color: #1e90ff;
+        color: white;
+    }
+
+    .reset {
+        background-color: #f08080;
+        color: white;
+    }
+
+    .feedback {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Listening Activity – Fill in the Blanks</h2>
+
+    <div class="audio-box">
+        <p><b>Instruksi:</b> Dengarkan rekaman berikut ini sebelum mengisi teks rompang.</p>
+        <audio controls>
+            <source src="https://juna-arjuna.github.io/Media-Pembelajaran/perkenalan.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung audio.
+        </audio>
+    </div>
+
+    <p><b>Isilah teks rumpang berikut ini dengan benar:</b></p>
+
+    <div class="text">
+        My name is Mustabsyiroh, and I was 
+        <input type="text" id="a1"> 
+        in Kudus in 
+        <input type="text" id="a2">.
+        I live in a small 
+        <input type="text" id="a3"> 
+        called Kaliwungu, Kudus Regency.
+        I'm 
+        <input type="text" id="a4"> 
+        and have 
+        <input type="text" id="a5"> 
+        children.
+        I work as a 
+        <input type="text" id="a6"> 
+        at MTs NU Hasyim Asy’ari 2 Kudus.
+        My 
+        <input type="text" id="a7"> 
+        is website development.
+    </div>
+
+    <div class="buttons">
+        <button class="hasil" onclick="cekJawaban()">Hasil</button>
+        <button class="reset" onclick="resetJawaban()">Reset</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+</div>
+
+<script>
+function cekJawaban() {
+    const jawaban = {
+        a1: "born",
+        a2: "1984",
+        a3: "village",
+        a4: "married",
+        a5: "three",
+        a6: "teacher",
+        a7: "passion"
+    };
+
+    let benar = true;
+
+    for (let id in jawaban) {
+        let input = document.getElementById(id).value.trim().toLowerCase();
+        if (input !== jawaban[id]) {
+            benar = false;
+            break;
+        }
+    }
+
+    const feedback = document.getElementById("feedback");
+    if (benar) {
+        feedback.style.color = "green";
+        feedback.innerText = "Hebat. Jawaban anda benar";
+    } else {
+        feedback.style.color = "red";
+        feedback.innerText = "Maaf. Jawaban anda salah, ulangi lagi";
+    }
+}
+
+function resetJawaban() {
+    for (let i = 1; i <= 7; i++) {
+        document.getElementById("a" + i).value = "";
+    }
+    document.getElementById("feedback").innerText = "";
+}
+</script>
+
+</body>
+</html>
